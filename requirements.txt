@@ -1,0 +1,41 @@
+# 科研工作流依赖
+
+# 论文检索
+arxiv
+scholarly
+requests
+
+# 论文解析
+PyPDF2
+pdfplumber
+pdf2image
+
+# 文本处理
+nltk
+spacy
+transformers
+
+# 数据可视化
+matplotlib
+plotly
+bokeh
+seaborn
+
+# Web界面（可选）
+streamlit
+dash
+flask
+
+# LaTeX处理
+pylatexenc
+jinja2
+
+# Jupyter环境
+jupyter
+notebook
+ipywidgets
+
+# 其他工具
+pandas
+numpy
+scipy
