@@ -276,6 +276,10 @@ if page == "home":
     """, unsafe_allow_html=True)
 
     # 功能卡片 - 第一行
+    def make_svg(paths_str, color):
+        paths_html = "".join([f'<path d="{p}"></path>' for p in paths_str.split("|")])
+        return f'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{paths_html}</svg>'
+
     cards_row1 = [
         {"icon": "M5 12.55a11 11 0 0 1 14.08 0|M1.42 9a16 16 0 0 1 21.16 0|M8.53 16.11a6 6 0 0 1 6.95 0|M12 20.01 12.01 20", "color": "#0ea5e9", "bg": "linear-gradient(135deg, #e0f2fe, #bae6fd)", "title": "协议对比", "desc": "选择最适合的IoT通信协议", "page": "protocol", "key": "go_protocol"},
         {"icon": "M16 18 22 12 16 6|M8 6 2 12 8 18", "color": "#8b5cf6", "bg": "linear-gradient(135deg, #ede9fe, #ddd6fe)", "title": "代码生成", "desc": "自动生成嵌入式代码", "page": "code", "key": "go_code"},
@@ -288,9 +292,7 @@ if page == "home":
             st.markdown(f"""
             <div class="home-card" style="--card-accent: {card['color']}; --card-accent-end: {card['color']};">
                 <div class="home-card-icon" style="background: {card['bg']};">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{card['color']}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="{card['icon']}"></path>
-                    </svg>
+                    {make_svg(card['icon'], card['color'])}
                 </div>
                 <div class="home-card-title">{card['title']}</div>
                 <div class="home-card-desc">{card['desc']}</div>
@@ -313,9 +315,8 @@ if page == "home":
             st.markdown(f"""
             <div class="home-card" style="--card-accent: {card['color']}; --card-accent-end: {card['color']};">
                 <div class="home-card-icon" style="background: {card['bg']};">
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="{card['color']}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="{card['icon']}"></path>
-                    </svg>
+                    {make_svg(card['icon'], card['color'])}
+                </div>
                 </div>
                 <div class="home-card-title">{card['title']}</div>
                 <div class="home-card-desc">{card['desc']}</div>
