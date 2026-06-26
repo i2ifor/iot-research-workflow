@@ -317,7 +317,6 @@ if page == "home":
                 <div class="home-card-icon" style="background: {card['bg']};">
                     {make_svg(card['icon'], card['color'])}
                 </div>
-                </div>
                 <div class="home-card-title">{card['title']}</div>
                 <div class="home-card-desc">{card['desc']}</div>
             </div>
